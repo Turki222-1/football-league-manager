@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+season.json
+league_report.txt
+.venv/
+.vscode/
+.idea/
