@@ -3,9 +3,17 @@
 
 
 def validate_score(value):
-    
-    # TODO: use try/except to catch text like "abc" and negative numbers
-    pass
+    """Check that score is whole number 0 or more."""
+    try:
+        score = int(str(value).strip())
+    except ValueError:
+        # int() fails on text like "abc" or "2.5"
+        raise ValueError("Score must be whole number 0 or more.")
+
+    if score < 0:
+        raise ValueError("Score must be whole number 0 or more.")
+
+    return score
 
 
 def update_team(teams, name, goals_for, goals_against):
