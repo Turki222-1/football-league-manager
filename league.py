@@ -16,10 +16,30 @@ def validate_score(value):
     return score
 
 
-def update_team(teams, name, goals_for, goals_against):
+def new_tm_sts():
+    return {"played": 0, "won": 0, "drawn": 0, "lost": 0,
+            "goals_for": 0, "goals_against": 0, "points": 0}
+
+
+def update_team(teams, name, goals_f, goals_ag):
     
-    # TODO: add played, won/drawn/lost, goals and points
-    pass
+    # Add team to league if this is its first match
+    if name not in teams:
+        teams[name] = new_tm_sts()
+
+    sts = teams[name]
+    sts["played"] += 1
+    sts["goals_for"] += goals_f
+    sts["goals_against"] += goals_ag
+
+    if goals_f > goals_ag:
+        sts["won"] += 1
+        sts["points"] += 3
+    elif goals_f == goals_ag:
+        sts["drawn"]+= 1
+        sts["points"] += 1
+    else:
+        sts["lost"] += 1
 
 
 def add_match(teams, matches, home, home_goals, away_goals, away):
