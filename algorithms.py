@@ -39,8 +39,22 @@ def merge_sort(team_list):
     merged.extend(left[i:])
     merged.extend(right[j:])
     return merged
-
 def binary_search(sorted_names, target):
-    """Find a team name in an alphabetically sorted list. Return its index or -1."""
-    # TODO: check middle item and cut list in half each step
-    pass
+    
+    target = target.strip().lower()
+    low =0
+    high = len(sorted_names)-1
+
+    while low<= high:
+        middle =(low+high)//2
+        middle_name = sorted_names[middle].lower()
+
+        if middle_name ==target:
+            return middle
+        elif middle_name <target:
+            low = middle+1       
+        else:
+            high = middle-1      
+
+    return -1
+
