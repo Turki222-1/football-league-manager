@@ -3,7 +3,8 @@
 
 
 def ranks_higher(team_a, team_b):
-        if team_a["points"] != team_b["points"]:
+    
+    if team_a["points"] != team_b["points"]:
         return team_a["points"] > team_b["points"]
     if team_a["goal_difference"] != team_b["goal_difference"]:
         return team_a["goal_difference"] > team_b["goal_difference"]
@@ -13,13 +14,13 @@ def ranks_higher(team_a, team_b):
 
 
 def merge_sort(team_list):
-   
+  
     # Base case: list with 0 or 1 team is already sorted
     if len(team_list) <= 1:
         return team_list
 
     # Recursive case: split list in half and sort each half
-    middle = len(team_list)// 2
+    middle = len(team_list) // 2
     left = merge_sort(team_list[:middle])
     right = merge_sort(team_list[middle:])
 
@@ -39,22 +40,23 @@ def merge_sort(team_list):
     merged.extend(left[i:])
     merged.extend(right[j:])
     return merged
+
+
 def binary_search(sorted_names, target):
     
     target = target.strip().lower()
-    low =0
-    high = len(sorted_names)-1
+    low = 0
+    high = len(sorted_names) - 1
 
-    while low<= high:
-        middle =(low+high)//2
+    while low <= high:
+        middle = (low + high) // 2
         middle_name = sorted_names[middle].lower()
 
-        if middle_name ==target:
+        if middle_name == target:
             return middle
-        elif middle_name <target:
-            low = middle+1       
+        elif middle_name < target:
+            low = middle + 1      
         else:
-            high = middle-1      
+            high = middle - 1      
 
     return -1
-
