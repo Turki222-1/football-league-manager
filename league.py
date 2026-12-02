@@ -1,5 +1,5 @@
 # league.py
-
+from algorithms import merge_sort
 
 
 def validate_score(value):
@@ -27,19 +27,19 @@ def update_team(teams, name, goals_f, goals_ag):
     if name not in teams:
         teams[name] = new_tm_sts()
 
-    sts = teams[name]
-    sts["played"] += 1
-    sts["goals_for"] += goals_f
-    sts["goals_against"] += goals_ag
+    stats = teams[name]
+    stats["played"] += 1
+    stats["goals_for"] += goals_f
+    stats["goals_against"] += goals_ag
 
     if goals_f > goals_ag:
-        sts["won"] += 1
-        sts["points"] += 3
+        stats["won"] += 1
+        stats["points"] += 3
     elif goals_f == goals_ag:
-        sts["drawn"]+= 1
-        sts["points"] += 1
+        stats["drawn"]+= 1
+        stats["points"] += 1
     else:
-        sts["lost"] += 1
+        stats["lost"] += 1
 
 
 def clean_tm_name(name):
@@ -71,5 +71,17 @@ def add_match(teams, matches, home, home_goals, away_goals, away):
 
 
 def build_table(teams):
-        # TODO: use merge_sort() from algorithms.py
-    pass
+   
+    table = []
+    for name, stats in teams.items():
+        row = dict(stats)
+        row["name"] = name
+        row["goal_difference"] = stats["goals_for"] - stats["goals_against"]
+        table.append(row)
+
+    return merge_sort(table)
+
+
+def get_team_names(teams):
+    
+    return sorted(teams.keys())
