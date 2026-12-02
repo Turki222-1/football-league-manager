@@ -41,15 +41,30 @@ def load_csv(filename):
 
 
 def save_season(filename, teams, matches):
-    
-    # TODO: write data with json.dump()
-    pass
+
+    data = {"teams": teams, "matches": [list(match) for match in matches]}
+    try:
+        with open(filename, "w") as file:
+            json.dump(data, file, indent=2)
+        return True
+    except OSError:
+        return False
 
 
 def load_season(filename):
     
-    # TODO: read data with json.load()
-    pass
+    try:
+        with open(filename, "r") as file:
+            data = json.load(file)
+        teams = data["teams"]
+        # JSON has no tuples so turn each match back into tuple
+        matches = [tuple(match) for match in data["matches"]]
+    except FileNotFoundError:
+        raise ValueError("No saved season found.")
+    except (json.JSONDecodeError, KeyError, TypeError):
+        raise ValueError("The saved season file is damaged.")
+
+    return teams, matches
 
 
 def export_report(filename, table):
