@@ -6,7 +6,8 @@ from tkinter import ttk, messagebox
 
 from league import add_match, build_table, get_team_names
 from algorithms import binary_search
-
+from data_handler import save_season, load_season, export_report
+from charts import points_chart, form_chart
 # Everything the buttons need to share is kept in this dictionary
 app = {}
 
@@ -118,29 +119,51 @@ def on_search_click():
 
 def on_save_click():
     """Run when the Save Season button is clicked."""
-    # TODO
-    pass
+    if save_season("season.json", app["teams"], app["matches"]):
+        messagebox.showinfo("Saved", "Season saved to season.json")
+    else:
+        messagebox.showerror("Error", "Could not save the season.")
 
 
 def on_load_click():
     """Run when the Load Season button is clicked."""
-    # TODO
-    pass
+    try:
+        teams, matches = load_season("season.json")
+    except ValueError as error:
+        messagebox.showerror("Error", str(error))
+        return
+
+    # Change the existing dictionary and list so every function sees the new data
+    app["teams"].clear()
+    app["teams"].update(teams)
+    app["matches"].clear()
+    app["matches"].extend(matches)
+    refresh_table(app["tree"], build_table(app["teams"]))
+    messagebox.showinfo("Loaded", "Season loaded from season.json")
 
 
 def on_export_click():
     """Run when the Export Report button is clicked."""
-    # TODO
-    pass
+    if export_report("league_report.txt", build_table(app["teams"])):
+        messagebox.showinfo("Exported", "Table saved to league_report.txt")
+    else:
+        messagebox.showerror("Error", "Could not write the report.")
 
 
 def on_points_chart_click():
     """Run when the Points Chart button is clicked."""
-    # TODO
-    pass
+    table = build_table(app["teams"])
+    if len(table) == 0:
+        messagebox.showerror("Error", "There are no teams yet.")
+        return
+    points_chart(table)
 
 
 def on_form_chart_click():
     """Run when the Form Chart button is clicked (uses the name in the search box)."""
-    # TODO
-    pass
+    names = get_team_names(app["teams"])
+    index = binary_search(names, app["search"].get())
+    if index == -1:
+        messagebox.showerror("Error", "Type a team name in the search box first.")
+        return
+    form_chart(names[index], app["matches"])
