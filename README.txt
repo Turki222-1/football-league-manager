@@ -4,33 +4,33 @@ GitHub Repository URL:
 The source code for this project is available on GitHub: https://github.com/Turki222-1/football-league-manager
 
 Identification:
-- Name: Turki Bandar R Alkhammash
-- P-number: P490310
-- Course code: IY499
+Name: Turki Bandar R Alkhammash
+P-number: P490310
+Course code: IY499
 
 Declaration of Own Work:
-I confirmed that this assignment is my own work.
-Where I have referred to online sources then I have provided comments detailing reference and included link to source.
+I confirm that this assignment is my own work.
+Where I have referred to online sources than I have provided comments detailing reference and included link to source.
 
 Introduction:
 Football League Manager is Python program with Tkinter window. It read football match
-results from a CSV file and makes league table. The table showed each team's games played,
+results from CSV file and make league table. The table showed each team's games played,
 wins, draws, losses, goals scored, goals conceded, goal difference and points. A win gave
-3 points, a draw gives 1 point and loss gives 0 points.
+3 points, draw gave 1 point and loss gave 0 points.
 
 The table is sorted by points then goal difference then goals scored by using my own merge
-sort. The user can search for team by name, by using my own binary search and see its stats.
+sort. The user can search for team by name by using my own binary search and see its stats.
 
 The user can also add new match results in window. The program checked every input, for
 example score must be whole number 0 or more and team cannot play itself. If something
-is wrong, a clear error message is shown and program kept running.
+is wrong then clear error message is shown and program keeps running.
 
-The season can be saved to JSON file and loaded again later so no data is lost when the
+The season can be saved to JSON file and loaded again later so no data is lost when
 program closes. The league table can also be exported to text report. Charts made with
-matplotlib showed points of every team and the form of one team over the season.
+matplotlib showed points of every team and form of one team over season.
 
-The main functionality of the app includes:
-1) Load match results from results.csv
+The main functionality of app includes:
+1)Load match results from results.csv
 2) Build and sort the league table
 3) Add new match results with input checks
 4) Search for a team
@@ -50,13 +50,20 @@ How to Run the App:
 1. Open a terminal or command prompt in the project folder.
 2. Run the main script:
    python main.py
+3. The league table opens in a window. To use it:
+   Add Result: type the home team, both scores and the away team, then click Add Result
+   Search: type a team name and click Search (capital letters do not matter)
+   Form Chart: type team name in the search box, then click Form Chart
+   Points Chart: showed bar chart of every team's points
+   Save Season / Load Season: saves to and loads from season.json
+   Export Report: writes the table to league_report.txt
 
 Libraries Used:
-1) tkinter    - the window, table, buttons and pop-up messages (built into Python)
-2) csv        - reading match results from results.csv (built into Python)
-3) json       - saving and loading the season (built into Python)
-4) os         - checking if file exists (built into Python)
-5) matplotlib - drawing the charts (needs to be installed)
+ tkinter    - the window, table, buttons and pop-up messages (built into Python)
+ csv        - reading match results from results.csv (built into Python)
+ json       - saving and loading the season (built into Python)
+ os         - checking if a file exists (built into Python)
+ matplotlib - drawing the charts (needs to be installed)
 
 Project Structure:
 football-league-manager/
@@ -71,7 +78,33 @@ football-league-manager/
 |-- README.txt         # Project documentation
 
 Development and Testing:
-To be completed as project is built.
+The program was planned first (feature list, functions and test plan) and then built in
+small steps with GitHub commit after each part worked. The league logic came first
+(checking scores, updating teams, adding matches) then merge sort and binary search then
+reading and saving files. The table was printed in terminal to check it was correct
+before Tkinter window and charts were added. An indentation error in sorting
+code was found when running the program and was fixed in its own commit.
+
+Each part was tested with normal, invalid and boundary inputs:
+
+No. Test                         Input                          Result
+1   Win gives 3 points           Arsenal 2 - 1 Chelsea          Arsenal +3, Chelsea +0 (pass)
+2   Draw gives 1 point each      Arsenal 0 - 0 Everton          Both teams +1 (pass)
+3   Score is not a number        Arsenal abc - 1 Chelsea        Error shown, nothing added (pass)
+4   Negative score               Arsenal -2 - 1 Chelsea         Error shown, nothing added (pass)
+5   Score with decimal           2.5                            Error shown, nothing added (pass)
+6   Score of 0 (boundary)        0 - 0                          Accepted (pass)
+7   Team plays itself            Arsenal 1 - 0 arsenal          "A team cannot play itself" (pass)
+8   Empty box                    Home team left empty           "Please fill in all boxes" (pass)
+9   Same points, different GD    Two teams on 9 points          Better goal difference higher (pass)
+10  Search finds a team          Liverpool / liverpool          Stats shown for both (pass)
+11  Search for a missing team    Barcelona                      "Team not found" (pass)
+12  Bad line in results.csv      Line with missing score      Line skipped with warning (pass)
+13  results.csv is missing       File deleted                   Starts with an empty league (pass)
+14  Save and load                Save, add team, load again     Same table as when saved (pass)
+15  season.json is missing       Load before saving             "No saved season found" (pass)
+16  season.json is damaged       File with broken text          "The saved season file is damaged" (pass)
 
 References:
-Any code taken from online sources will be listed here and commented in code.
+ Python documentation (csv, json, tkinter): https://docs.python.org/3/
+ matplotlib documentation: https://matplotlib.org/stable/

@@ -12,7 +12,7 @@ def load_csv(filename):
     warnings = []
 
     if not os.path.exists(filename):
-        warnings.append(filename + " not found. Start with empty league.")
+        warnings.append(filename +" not found. Start with empty league.")
         return results, warnings
 
     try:
@@ -22,7 +22,7 @@ def load_csv(filename):
 
             for line_number, row in enumerate(reader, start=2):
                 if len(row) != 4:
-                    warnings.append("Line " + str(line_number) + " skipped: needed 4 values.")
+                    warnings.append("Line " + str(line_number) + "skipped: needed 4 values.")
                     continue
                 try:
                     home = row[0].strip()
