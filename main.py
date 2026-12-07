@@ -4,7 +4,7 @@
 
 from data_handler import load_csv
 from league import add_match, build_table
-
+from gui import create_window
 
 def print_table(table):
 
@@ -32,7 +32,10 @@ def main():
 
     print(len(matches), "matches loaded.")
     print_table(build_table(teams))
-    
+
+
+    window = create_window(teams, matches)
+    window.mainloop()
 
 
 
