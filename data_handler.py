@@ -68,6 +68,15 @@ def load_season(filename):
 
 
 def export_report(filename, table):
-    
-    # TODO: write one line per team
-    pass
+
+    try:
+        with open(filename, "w") as file:
+            file.write("Pos Team        P  W  D  L  GF GA  GD Pts\n")
+            for position, team in enumerate(table, start=1):
+                file.write("{:<3} {:<10} {:>2} {:>2} {:>2} {:>2} {:>3} {:>2} {:>+3} {:>3}\n".format(
+                    position, team["name"], team["played"], team["won"], team["drawn"],
+                    team["lost"], team["goals_for"], team["goals_against"],
+                    team["goal_difference"], team["points"]))
+        return True
+    except OSError:
+        return False
