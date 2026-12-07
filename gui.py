@@ -1,26 +1,116 @@
 # gui.py
+# The Tkinter window: league table, input boxes and buttons.
+
+import tkinter as tk
+from tkinter import ttk, messagebox
+
+from league import build_table
+
+# Everything the buttons need to share is kept in this dictionary
+app = {}
 
 
+def create_window(teams, matches):
+    """Create the main window with the table, input boxes and buttons."""
+    app["teams"] = teams
+    app["matches"] = matches
 
-def create_window():
-    
-    # TODO: build the window with tkinter
-    pass
+    window = tk.Tk()
+    window.title("Football League Manager")
+    app["window"] = window
+
+    # League table (a ttk Treeview shows rows and columns)
+    columns = ("pos", "team", "p", "w", "d", "l", "gf", "ga", "gd", "pts")
+    headings = ("Pos", "Team", "P", "W", "D", "L", "GF", "GA", "GD", "Pts")
+    tree = ttk.Treeview(window, columns=columns, show="headings", height=10)
+    for column, heading in zip(columns, headings):
+        tree.heading(column, text=heading)
+        tree.column(column, width=120 if column == "team" else 45, anchor="center")
+    tree.grid(row=0, column=0, columnspan=6, padx=10, pady=10)
+    app["tree"] = tree
+
+    # Input boxes for a new result: Home [ ] [ ] - [ ] Away [ ]
+    tk.Label(window, text="Home team").grid(row=1, column=0)
+    tk.Label(window, text="Home goals").grid(row=1, column=1)
+    tk.Label(window, text="Away goals").grid(row=1, column=2)
+    tk.Label(window, text="Away team").grid(row=1, column=3)
+    app["home"] = tk.Entry(window, width=15)
+    app["home_goals"] = tk.Entry(window, width=6)
+    app["away_goals"] = tk.Entry(window, width=6)
+    app["away"] = tk.Entry(window, width=15)
+    app["home"].grid(row=2, column=0, padx=5)
+    app["home_goals"].grid(row=2, column=1, padx=5)
+    app["away_goals"].grid(row=2, column=2, padx=5)
+    app["away"].grid(row=2, column=3, padx=5)
+    tk.Button(window, text="Add Result", command=on_add_click).grid(row=2, column=4, padx=5)
+
+    # Search box
+    tk.Label(window, text="Search team").grid(row=3, column=0, pady=10)
+    app["search"] = tk.Entry(window, width=15)
+    app["search"].grid(row=3, column=1, columnspan=2)
+    tk.Button(window, text="Search", command=on_search_click).grid(row=3, column=3)
+    tk.Button(window, text="Form Chart", command=on_form_chart_click).grid(row=3, column=4)
+
+    # Bottom row of buttons
+    tk.Button(window, text="Save Season", command=on_save_click).grid(row=4, column=0, pady=10)
+    tk.Button(window, text="Load Season", command=on_load_click).grid(row=4, column=1)
+    tk.Button(window, text="Export Report", command=on_export_click).grid(row=4, column=2)
+    tk.Button(window, text="Points Chart", command=on_points_chart_click).grid(row=4, column=3)
+
+    refresh_table(tree, build_table(teams))
+    return window
 
 
 def refresh_table(tree, table):
-    
-    # TODO: delete old rows and insert new ones
-    pass
+    """Clear the table on screen and show the latest league table."""
+    for row in tree.get_children():
+        tree.delete(row)
+
+    for position, team in enumerate(table, start=1):
+        goal_difference = "{:+d}".format(team["goal_difference"])
+        tree.insert("", "end", values=(position, team["name"], team["played"],
+                                       team["won"], team["drawn"], team["lost"],
+                                       team["goals_for"], team["goals_against"],
+                                       goal_difference, team["points"]))
 
 
 def on_add_click():
-    
-    # TODO: read the input boxes, check them, add match
+    """Run when the Add Result button is clicked."""
+    # TODO
     pass
 
 
 def on_search_click():
-    
-    # TODO: use binary_search() and showed team's stats in pop-up
+    """Run when the Search button is clicked."""
+    # TODO
+    pass
+
+
+def on_save_click():
+    """Run when the Save Season button is clicked."""
+    # TODO
+    pass
+
+
+def on_load_click():
+    """Run when the Load Season button is clicked."""
+    # TODO
+    pass
+
+
+def on_export_click():
+    """Run when the Export Report button is clicked."""
+    # TODO
+    pass
+
+
+def on_points_chart_click():
+    """Run when the Points Chart button is clicked."""
+    # TODO
+    pass
+
+
+def on_form_chart_click():
+    """Run when the Form Chart button is clicked (uses the name in the search box)."""
+    # TODO
     pass
