@@ -4,7 +4,8 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
 
-from league import build_table
+from league import add_match, build_table, get_team_names
+from algorithms import binary_search
 
 # Everything the buttons need to share is kept in this dictionary
 app = {}
@@ -76,15 +77,44 @@ def refresh_table(tree, table):
 
 def on_add_click():
     """Run when the Add Result button is clicked."""
-    # TODO
-    pass
+    home = app["home"].get()
+    home_goals = app["home_goals"].get()
+    away_goals = app["away_goals"].get()
+    away = app["away"].get()
 
+    if home.strip() == "" or away.strip() == "" or home_goals.strip() == "" or away_goals.strip() == "":
+        messagebox.showerror("Error", "Please fill in all boxes.")
+        return
+
+    try:
+        match = add_match(app["teams"], app["matches"], home, home_goals, away_goals, away)
+    except ValueError as error:
+        messagebox.showerror("Error", str(error))
+        return
+
+    refresh_table(app["tree"], build_table(app["teams"]))
+    # Clear the boxes ready for the next result
+    for box in ("home", "home_goals", "away_goals", "away"):
+        app[box].delete(0, tk.END)
+    messagebox.showinfo("Result added", "{} {} - {} {}".format(*match))
 
 def on_search_click():
     """Run when the Search button is clicked."""
-    # TODO
-    pass
+    target = app["search"].get()
+    if target.strip() == "":
+        messagebox.showerror("Error", "Please type a team name.")
+        return
 
+    names = get_team_names(app["teams"])
+    index = binary_search(names, target)
+    if index == -1:
+        messagebox.showinfo("Search", "Team not found.")
+        return
+
+    name = names[index]
+    stats = app["teams"][name]
+    messagebox.showinfo("Search", "{}: Played {}, Won {}, Drawn {}, Lost {}, Points {}".format(
+        name, stats["played"], stats["won"], stats["drawn"], stats["lost"], stats["points"]))
 
 def on_save_click():
     """Run when the Save Season button is clicked."""
