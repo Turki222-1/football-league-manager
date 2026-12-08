@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 
 
 def points_chart(table):
-    """Draw a bar chart of points for every team."""
+    """draw bar chart of points for every team."""
     names = [team["name"] for team in table]
     points = [team["points"] for team in table]
 
@@ -18,7 +18,7 @@ def points_chart(table):
 
 
 def form_chart(team_name, results):
-    """Draw a line chart of one team's points over the season."""
+    """draw line chart of one team's points over season. Return False if team has not played any games so nothing is drawn."""
     total = 0
     totals = []
     for home, home_goals, away_goals, away in results:
@@ -27,13 +27,16 @@ def form_chart(team_name, results):
         elif team_name == away:
             goals_for, goals_against = away_goals, home_goals
         else:
-            continue      # this match did not involve the team
+            continue      
 
         if goals_for > goals_against:
             total += 3
         elif goals_for == goals_against:
             total += 1
         totals.append(total)
+
+    if len(totals) == 0:
+        return False
 
     games = list(range(1, len(totals) + 1))
 
@@ -44,3 +47,4 @@ def form_chart(team_name, results):
     plt.ylabel("Total points")
     plt.xticks(games)
     plt.show()
+    return True

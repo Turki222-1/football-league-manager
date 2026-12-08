@@ -1,5 +1,5 @@
 # gui.py
-# The Tkinter window: league table, input boxes and buttons.
+# The Tkinter window: league table and input boxes and buttons.
 
 import tkinter as tk
 from tkinter import ttk, messagebox
@@ -8,12 +8,12 @@ from league import add_match, build_table, get_team_names
 from algorithms import binary_search
 from data_handler import save_season, load_season, export_report
 from charts import points_chart, form_chart
-# Everything the buttons need to share is kept in this dictionary
+# Everything buttons need to share is kept in this dictionary
 app = {}
 
 
 def create_window(teams, matches):
-    """Create the main window with the table, input boxes and buttons."""
+    """Create main window with table, input boxes and buttons."""
     app["teams"] = teams
     app["matches"] = matches
 
@@ -21,7 +21,7 @@ def create_window(teams, matches):
     window.title("Football League Manager")
     app["window"] = window
 
-    # League table (a ttk Treeview shows rows and columns)
+    # League table 
     columns = ("pos", "team", "p", "w", "d", "l", "gf", "ga", "gd", "pts")
     headings = ("Pos", "Team", "P", "W", "D", "L", "GF", "GA", "GD", "Pts")
     tree = ttk.Treeview(window, columns=columns, show="headings", height=10)
@@ -31,7 +31,7 @@ def create_window(teams, matches):
     tree.grid(row=0, column=0, columnspan=6, padx=10, pady=10)
     app["tree"] = tree
 
-    # Input boxes for a new result: Home [ ] [ ] - [ ] Away [ ]
+    # Input boxes for new result: Home [ ] [ ] - [ ] Away [ ]
     tk.Label(window, text="Home team").grid(row=1, column=0)
     tk.Label(window, text="Home goals").grid(row=1, column=1)
     tk.Label(window, text="Away goals").grid(row=1, column=2)
@@ -70,14 +70,11 @@ def refresh_table(tree, table):
 
     for position, team in enumerate(table, start=1):
         goal_difference = "{:+d}".format(team["goal_difference"])
-        tree.insert("", "end", values=(position, team["name"], team["played"],
-                                       team["won"], team["drawn"], team["lost"],
-                                       team["goals_for"], team["goals_against"],
-                                       goal_difference, team["points"]))
+        tree.insert("", "end", values=(position, team["name"], team["played"], team["won"], team["drawn"], team["lost"],team["goals_for"], team["goals_against"],goal_difference, team["points"]))
 
 
 def on_add_click():
-    """Run when the Add Result button is clicked."""
+    """Run when Add Result button is clicked."""
     home = app["home"].get()
     home_goals = app["home_goals"].get()
     away_goals = app["away_goals"].get()
@@ -103,7 +100,7 @@ def on_search_click():
     """Run when the Search button is clicked."""
     target = app["search"].get()
     if target.strip() == "":
-        messagebox.showerror("Error", "Please type a team name.")
+        messagebox.showerror("Error", "Please type team name.")
         return
 
     names = get_team_names(app["teams"])
@@ -122,18 +119,18 @@ def on_save_click():
     if save_season("season.json", app["teams"], app["matches"]):
         messagebox.showinfo("Saved", "Season saved to season.json")
     else:
-        messagebox.showerror("Error", "Could not save the season.")
+        messagebox.showerror("Error", "Could not save season.")
 
 
 def on_load_click():
-    """Run when the Load Season button is clicked."""
+    """Run when Load Season button is clicked."""
     try:
         teams, matches = load_season("season.json")
     except ValueError as error:
         messagebox.showerror("Error", str(error))
         return
 
-    # Change the existing dictionary and list so every function sees the new data
+    # Change existing dictionary and list so every function sees new data
     app["teams"].clear()
     app["teams"].update(teams)
     app["matches"].clear()
@@ -143,15 +140,15 @@ def on_load_click():
 
 
 def on_export_click():
-    """Run when the Export Report button is clicked."""
+    """run when Export Report button is clicked."""
     if export_report("league_report.txt", build_table(app["teams"])):
         messagebox.showinfo("Exported", "Table saved to league_report.txt")
     else:
-        messagebox.showerror("Error", "Could not write the report.")
+        messagebox.showerror("Error", "Could not write report.")
 
 
 def on_points_chart_click():
-    """Run when the Points Chart button is clicked."""
+    """Run when Points Chart button is clicked."""
     table = build_table(app["teams"])
     if len(table) == 0:
         messagebox.showerror("Error", "There are no teams yet.")
@@ -160,10 +157,11 @@ def on_points_chart_click():
 
 
 def on_form_chart_click():
-    """Run when the Form Chart button is clicked (uses the name in the search box)."""
+    """Run when Form Chart button is clicked."""
     names = get_team_names(app["teams"])
     index = binary_search(names, app["search"].get())
     if index == -1:
-        messagebox.showerror("Error", "Type a team name in the search box first.")
+        messagebox.showerror("Error", "Type team name in search box first.")
         return
-    form_chart(names[index], app["matches"])
+    if not form_chart(names[index], app["matches"]):
+        messagebox.showerror("Error", names[index] +"has not played any games yet.")
