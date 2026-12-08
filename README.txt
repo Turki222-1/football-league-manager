@@ -119,4 +119,4 @@ No. Test                         Input                          Result
 References:
 - Python documentation (csv, json, tkinter): https://docs.python.org/3/
 - matplotlib documentation: https://matplotlib.org/stable/
-- Claude (Anthropic) was used to help explain code.
+
